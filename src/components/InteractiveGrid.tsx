@@ -54,7 +54,9 @@ const CSS = `
     6px 6px 20px var(--ag-shadow);
 }
 .${NS}-card img {
-  opacity: 0.7;
+  opacity: 0.9;
+  max-width: 100%;
+  max-height: 100%;
   transition: all ${DURATION}ms;
   shape-rendering: geometricPrecision;
 }

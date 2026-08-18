@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import InteractiveGrid from "./InteractiveGrid";
 
 const techStack = [
@@ -23,9 +24,36 @@ const techStack = [
 const techImages = techStack.map((tech) => ({ src: tech.icon }));
 
 export default function SkillsSection() {
+  const [cols, setCols] = useState(6);
+  const [rows, setRows] = useState(3);
+  const [gap, setGap] = useState(14);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const w = window.innerWidth;
+      if (w < 480) {
+        setCols(3);
+        setRows(6);
+        setGap(8);
+      } else if (w < 768) {
+        setCols(4);
+        setRows(5);
+        setGap(10);
+      } else {
+        setCols(6);
+        setRows(3);
+        setGap(14);
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <section id="skills" className="relative w-full min-h-[70vh] bg-black text-white px-4 sm:px-8 md:px-16 lg:px-24 py-16 overflow-hidden select-none border-t border-white/10">
-      <div className="relative z-10 flex flex-col items-center max-w-7xl mx-auto space-y-12">
+      <div className="relative z-10 flex flex-col items-center max-w-7xl mx-auto space-y-10">
         
         {/* Tag Label */}
         <div className="relative flex items-center justify-center gap-4 mb-2">
@@ -51,20 +79,40 @@ export default function SkillsSection() {
           </p>
         </div>
 
-        {/* Interactive Grid Container */}
-        <div className="w-full max-w-4xl mx-auto min-h-[420px]">
+        {/* Interactive Grid Container (Desktop & Tablet) */}
+        <div className="w-full max-w-4xl mx-auto min-h-[280px] sm:min-h-[380px] md:min-h-[420px]">
           <InteractiveGrid
             images={techImages}
-            columns={6}
-            rows={3}
-            gap={14}
-            rounded={20}
-            cardFill="rgba(15, 15, 20, 0.75)"
-            cardBorder="rgba(255, 255, 255, 0.15)"
+            columns={cols}
+            rows={rows}
+            gap={gap}
+            rounded={16}
+            cardFill="rgba(15, 15, 20, 0.85)"
+            cardBorder="rgba(255, 255, 255, 0.2)"
             shadow={false}
             glow={false}
             logoScale={4}
           />
+        </div>
+
+        {/* Mobile-Friendly Tech Badge List */}
+        <div className="w-full max-w-4xl mx-auto grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 pt-4 sm:hidden">
+          {techStack.map((tech) => (
+            <div
+              key={tech.name}
+              className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-zinc-900/80 border border-white/10 backdrop-blur-md hover:border-white/30 transition-all duration-300"
+            >
+              <img
+                src={tech.icon}
+                alt={tech.name}
+                className="w-5 h-5 object-contain"
+                loading="lazy"
+              />
+              <span className="text-xs font-mono font-medium text-white/80 truncate">
+                {tech.name}
+              </span>
+            </div>
+          ))}
         </div>
 
       </div>
